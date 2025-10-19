@@ -1,0 +1,121 @@
+import java.unil.Arraylist;
+import java.unil.List;
+import java.unil Scanner;
+
+class Student {
+    private String id;
+    private String name;
+
+    public Student(String id, String name) {
+        this.id = id;
+        this.name = name;
+    }
+
+    public String getId() {
+        return id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public String toString() {
+        return "Student{id='" + id + "', name='"+ name + "'}";
+
+        class Course{
+            private String CourseId;
+            private String CourseName;
+
+            public Course(String CourseId, String CourseName) {
+                this.CourseId = CourseId;
+                this.CourseName = CourseName;
+
+            }
+
+            public String getCourseId () {
+                return CourseId;
+            }
+
+            public String getCourseName() {
+                return CourseName;
+
+            }
+
+            public String toString() {
+                return "Course{courseId='" + CourseId + "', courseName='" + CourseName + "'}";
+            }
+        }
+
+        class Enrollment{
+           private Student student;
+           private List<Course> course;
+
+           public Enrollment (Student student) {
+           this.student = student;
+           this.courses = new Arraylist<>();
+            }
+           public void enrollnCourse(Course course) {
+            course.add(course);
+
+           }
+           public List<Course> getCourses() {
+            return courses;
+           }
+
+           public String toString() {
+            return "Enrolment{studen=" + studen + ", courses=" + courses+"}";
+
+           }
+           
+           }
+           public class main{
+            public static void main(String[] args){
+                Scanner scanner = new Scanner(System.in);
+
+                Course javaCourse = new Course("CS101", "Java Programming");
+                Course pythonCourse = new Course("CS102", "Python Programming");
+
+                System.out.println("Enter student ID: ");
+                String studenId = scanner.nextLine();
+                System.out.println("Enter student name: ");
+                String studentName = scanner.nextLine();
+
+                Student Student = new Student(studentId,studentName);
+                Enrollment enrollment = new Enrollment (Student);
+
+                boolean enrolling = true;
+                while (enrolling){
+                    System.out.println ("\nSelect a course to enroll in:");
+                    System.out.println("1. Java Programming");
+                    System.out.println("2. Python Programming");
+                    System.out.println("3. Finish enrollment");
+
+                    System.out.println("Enter your choice:");
+                    int courseChoice = scanner.nextInt();
+
+                    switch (courseChoice{
+                        case 1:
+                        enrollment.enrollnCourse(javaCourse);
+                        System.out.println ("You have been enrolled in Java Programming.");
+                        break;
+                        case 2:
+                        enrollment.enrollInCourse(pyhonCourse);
+                        System.out.println("You have been enrolled in python programming.")
+
+                        break;
+
+                        case 3:
+                        enrolling = false;
+                        break;
+                        default:
+                        System.out.println("Invalide choice. please try again.")
+                    }
+                }
+
+                System.out.println("\nStudent Enrollment Details:");
+                System.out.println(enrollment);
+            }
+           }
+        }
+    }
+}
